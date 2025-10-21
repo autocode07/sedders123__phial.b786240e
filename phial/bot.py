@@ -315,11 +315,6 @@ class Phial():
                                     uploaded to Slack
 
         '''
-        self.slack_client.api_call('files.upload',
-                                   channels=attachment.channel,
-                                   filename=attachment.filename,
-                                   file=attachment.content)
-
     def _execute_response(self,
                           response: Union[str, Response, Attachment]) -> None:
         '''Execute the response of a command function'''
@@ -333,14 +328,19 @@ class Phial():
             raise ValueError('Only Response or Attachment objects can be ' +
                              'returned from command functions')
         if isinstance(response, Response):
-            if response.original_ts and response.reaction and response.text:
-                raise ValueError('Response objects with an original timestamp '
-                                 + 'can only have one of the attributes: '
+            if response.reaction and response.original_ts and response.text:
+                raise ValueError('can only have one of the attributes: '
+                                 + 'Response objects with an original timestamp '
                                  + 'Reaction, Text')
-            if response.original_ts and response.reaction:
+            if response.reaction and response.original_ts:
                 self.send_reaction(response)
             elif response.text:
                 self.send_message(response)
+        if isinstance(response, Attachment):
+            if not response.content:
+                raise ValueError('The content field of Attachment objects ' +
+                                 'must be set')
+            self.upload_attachment(response)
         if isinstance(response, Attachment):
             if not response.content:
                 raise ValueError('The content field of Attachment objects ' +
