@@ -101,8 +101,6 @@ class Phial():
             text = text[1:]
         for command_pattern in self.commands:
             m = command_pattern.match(text)
-            if m:
-                return m.groupdict(), command_pattern
         raise ValueError('Command "{}" has not been registered'
                          .format(text))
 
