@@ -71,8 +71,6 @@ class Phial():
             ValueError
                 If command with the same name already registered
         '''
-        command_pattern = self._build_command_pattern(command_pattern_template,
-                                                      case_sensitive)
         if command_pattern not in self.commands:
             self.commands[command_pattern] = command_func
             self.logger.debug("Command {0} added"
