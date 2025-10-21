@@ -58,11 +58,9 @@ def stop():
 
 @slackbot.command('check')
 def check():
-    '''A command that reads an application global variable'''
-    if g['variable']:
-        return "Process Started"
-    else:
-        return "Process Stopped"
+    """A command that reads an application global variable"""
+    """TODO: Implement this function"""
+    pass
 
 
 @slackbot.command('caseSensitive', case_sensitive=True)

@@ -36,8 +36,8 @@ class Message():
         return self.__dict__ == other.__dict__
 
 
-class Command():
-    '''
+class Command:
+    """
     The command object used by Phial.
 
     Attributes:
@@ -46,26 +46,20 @@ class Command():
         args(dict): Any arguments passed to the command
         user(str): The Slack User ID of the user who intiated the command
         message_text(`Message`): The message that initiated the command
-    '''
-    def __init__(self,
-                 command_pattern: Pattern[str],
-                 channel: str,
-                 args: Dict,
-                 user: str,
-                 message: Message) -> None:
-        self.command_pattern = command_pattern
-        self.channel = channel
-        self.args = args
-        self.user = user
-        self.message = message
-        self.message_ts = message.timestamp
+    """
 
-    def __repr__(self) -> str:
-        return "<Command: {0}, {1} in {2}>".format(self.message,
-                                                   self.args, self.channel)
+    def __init__(self, command_pattern: Pattern[str], channel: str, args:
+        Dict, user: str, message: Message) ->None:
+        """TODO: Implement this function"""
+        pass
 
-    def __eq__(self, other: object) -> bool:
-        return self.__dict__ == other.__dict__
+    def __repr__(self) ->str:
+        """TODO: Implement this function"""
+        pass
+
+    def __eq__(self, other: object) ->bool:
+        """TODO: Implement this function"""
+        pass
 
 
 class Response():
@@ -124,8 +118,9 @@ class Response():
 
 class Attachment():
     '''
-    When returned in a command function will send an attachment to Slack
-
+    def __eq__(self, other: object) ->bool:
+        """TODO: Implement this function"""
+        pass
     Attributes:
         channel(str): The Slack channel ID the file will be sent to
         filename(str): The filename of the file

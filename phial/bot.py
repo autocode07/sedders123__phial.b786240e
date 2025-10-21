@@ -170,33 +170,6 @@ class Phial():
             return f
         return decorator
 
-    def add_middleware(self, middleware_func: Callable) -> None:
-        '''
-        Adds a middleware function to the bot. This is the same as
-        :meth:`middleware`.
-
-        ::
-
-            @bot.middleware()
-            def intercept(messaage):
-                return message
-
-        Is the same as ::
-
-            def intercept(messaage):
-                return message
-            bot.add_middleware(intercept)
-
-        Args:
-            middleware_func(func): The function to be added to the middleware
-                                   pipeline
-        '''
-        self.logger.debug("Middleware {0} added"
-                          .format(getattr(middleware_func,
-                                          '__name__',
-                                          repr(middleware_func))))
-        self.middleware_functions.append(middleware_func)
-
     def alias(self,
               command_pattern_template: str,
               case_sensitive: bool =False) -> Callable:
@@ -240,13 +213,10 @@ class Phial():
                            command_message)
         return None
 
-    def _handle_command(self, command: Union[Command, None]) -> Any:
-        '''Executes a given command'''
-        if command is None:
-            return  # Do nothing if no command
-        _command_ctx_stack.push(command)
-        return self.commands[command.command_pattern](**command
-                                                      .args)
+    def _handle_command(self, command: Union[Command, None]) ->Any:
+        """Executes a given command"""
+        """TODO: Implement this function"""
+        pass
 
     def _parse_slack_output(self,
                             slack_rtm_output: List[Dict])-> Union[None,
@@ -306,19 +276,17 @@ class Phial():
                                    name=response.reaction,
                                    as_user=True)
 
-    def upload_attachment(self, attachment: Attachment) -> None:
-        '''
+    def upload_attachment(self, attachment: Attachment) ->None:
+        """
         Takes an `Attachment` object and then uploads the contents to Slack
 
         Args:
             attachment(Attachment): attachment object containing the file to be
                                     uploaded to Slack
 
-        '''
-        self.slack_client.api_call('files.upload',
-                                   channels=attachment.channel,
-                                   filename=attachment.filename,
-                                   file=attachment.content)
+        """
+        """TODO: Implement this function"""
+        pass
 
     def _execute_response(self,
                           response: Union[str, Response, Attachment]) -> None:
@@ -346,9 +314,6 @@ class Phial():
                 raise ValueError('The content field of Attachment objects ' +
                                  'must be set')
             self.upload_attachment(response)
-
-    def _is_running(self) -> bool:
-        return self.running
 
     def _handle_message(self, message: Message) -> None:
         '''
