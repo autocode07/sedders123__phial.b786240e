@@ -81,9 +81,8 @@ class Phial():
             raise ValueError('Command {0} already exists'
                              .format(command_pattern.split("<")[0]))
 
-    def get_command_match(self, text: str) -> Union[None,
-                                                    Tuple[Dict, Pattern[str]]]:
-        '''
+    def get_command_match(self, text: str) -> Union[None, Tuple[Dict, Pattern[str]]]:
+        """
         Returns a dictionary of args and the command pattern for the command
         pattern that is matched.
         Will returns None if no match
@@ -94,17 +93,12 @@ class Phial():
         Returns:
             A :obj:`dict` object with kwargs and the command pattern if a match
             is found otherwise :obj:`None`
-        '''
-        if self.config['prefix']:
-            if not text.startswith(self.config['prefix']):
-                return None
-            text = text[1:]
-        for command_pattern in self.commands:
-            m = command_pattern.match(text)
-            if m:
-                return m.groupdict(), command_pattern
-        raise ValueError('Command "{}" has not been registered'
-                         .format(text))
+        """
+        for pattern in self.command_patterns:
+            match = pattern.match(text)
+            if match:
+                return (match.groupdict(), pattern)
+        return None
 
     def command(self,
                 command_pattern_template: str,
